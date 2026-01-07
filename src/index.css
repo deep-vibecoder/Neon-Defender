@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Rajdhani:wght@400;600&display=swap");
+
+@theme {
+  --color-deep-space: #050b14;
+  --color-cyber-blue: #00f0ff;
+  --color-neon-purple: #bc13fe;
+  --color-glass-white: rgba(255, 255, 255, 0.05);
+  --color-glass-border: rgba(255, 255, 255, 0.1);
+
+  --font-orbitron: "Orbitron", sans-serif;
+  --font-rajdhani: "Rajdhani", sans-serif;
+
+  --shadow-neon-glow: 0 0 10px rgba(0, 240, 255, 0.5),
+    0 0 20px rgba(0, 240, 255, 0.3);
+  --shadow-purple-glow: 0 0 10px rgba(188, 19, 254, 0.5),
+    0 0 20px rgba(188, 19, 254, 0.3);
+
+  --animate-float: float 6s ease-in-out infinite;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+}
+
+@layer utilities {
+  .pixel-art {
+    image-rendering: pixelated;
+  }
+  .glass-panel {
+    @apply bg-glass-white backdrop-blur-md border border-glass-border shadow-lg relative overflow-hidden;
+  }
+  .glass-panel::before {
+    content: "";
+    @apply absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent opacity-50;
+  }
+  .text-glow {
+    text-shadow: 0 0 10px currentColor;
+  }
+}
+
+body {
+  @apply bg-deep-space text-white overflow-hidden font-rajdhani;
+  background: radial-gradient(circle at 50% 50%, #1a1a2e 0%, #050b14 100%);
+}
